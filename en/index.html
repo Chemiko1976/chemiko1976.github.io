@@ -596,6 +596,73 @@
     ul.sup .nm{font-size:17px;}
     ul.sup .mt{font-size:14px;}
   }
+  /* ─────────────────────────────────────────────────────────────
+     휴무 공지 팝업
+     공지 내용과 기간은 이 파일 아래쪽 "휴무 공지" 목록에서 고치십시오.
+     ───────────────────────────────────────────────────────────── */
+  .noticeWrap{
+    position:fixed;inset:0;z-index:200;display:none;
+    align-items:center;justify-content:center;padding:24px;
+    background:rgba(17,17,17,.55);
+  }
+  .noticeWrap.on{display:flex;}
+  .noticeBox{
+    position:relative;width:auto;max-width:100%;background:var(--paper);
+    box-shadow:0 18px 50px rgba(0,0,0,.22);outline:none;
+  }
+  /* 이미지 공지 — 세로로 긴 이미지도 화면 안에 들어오도록 높이를 제한합니다. */
+  .noticeImg{
+    display:block;width:auto;height:auto;
+    max-width:min(430px,100%);
+    max-height:calc(100vh - 190px);
+    max-height:calc(100dvh - 190px);
+  }
+  /* 글자 공지 — 이미지를 넣지 않았을 때 이 모양으로 나옵니다. */
+  .noticeText{width:min(430px,100%);padding:40px 38px 4px;box-sizing:border-box;}
+  .noticeText .eb{
+    margin:0 0 14px;font-family:var(--label);font-weight:500;
+    font-size:12.5px;letter-spacing:.2em;color:var(--red);text-transform:uppercase;
+  }
+  .noticeText h2{
+    margin:0 0 18px;font-size:23px;font-weight:600;letter-spacing:-.02em;
+    color:var(--ink);line-height:1.35;
+  }
+  .noticeText .body{margin:0;font-size:15px;line-height:1.85;color:var(--body);}
+  .noticeText .body b{color:var(--ink);font-weight:600;}
+  /* 이미지 아래 날짜 한 줄 — 휴대폰에서도 읽히고 검색엔진도 읽습니다. */
+  .noticePeriod{
+    margin:0;padding:13px 18px;background:var(--blue);
+    font-size:14.5px;font-weight:600;color:var(--navy);text-align:center;
+  }
+  .noticeFoot{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    gap:12px;padding:14px 18px 16px;
+  }
+  .noticeFoot label{
+    display:flex;align-items:center;gap:7px;
+    font-size:13.5px;color:var(--muted);cursor:pointer;
+  }
+  .noticeFoot input{width:15px;height:15px;accent-color:var(--navy);cursor:pointer;}
+  .noticeFoot .close{
+    appearance:none;border:0;background:var(--navy);color:#fff;
+    padding:11px 26px;font:inherit;font-size:14.5px;font-weight:500;cursor:pointer;
+  }
+  .noticeFoot .close:hover{background:var(--navy-deep);}
+  .noticeX{
+    position:absolute;top:6px;right:6px;width:36px;height:36px;
+    appearance:none;border:0;cursor:pointer;
+    background:rgba(255,255,255,.82);border-radius:50%;
+    font-size:20px;line-height:1;color:var(--ink);
+  }
+  .noticeX:hover{background:#fff;}
+  @media (max-width:560px){
+    .noticeWrap{padding:16px;}
+    .noticeImg{max-height:calc(100vh - 178px);max-height:calc(100dvh - 178px);}
+    .noticeText{padding:32px 24px 4px;}
+    .noticeText h2{font-size:20px;}
+    .noticeFoot{justify-content:center;}
+    .noticeFoot .close{flex:1 1 100%;order:-1;padding:13px 20px;}
+  }
 </style>
 </head>
 <body>
@@ -942,7 +1009,7 @@
   <div class="supGroup" id="cs">
     <h3 class="supHead">CONSUMABLE <span>5 brands</span></h3>
     <ul class="sup">
-      <li><a href="#s/bedra"><img src="../assets/logo-bedra.png" alt="bedra"><span class="mt">Copper wire</span></a></li>
+      <li><a href="#s/bedra"><img src="../assets/logo-bedra.png" alt="bedra"><span class="mt">Welding and brazing wire</span></a></li>
       <li><a href="#s/lsn"><img src="../assets/logo-lsn.png" alt="LSN Diffusion"><span class="mt">Metal powder</span></a></li>
       <li><a href="#s/safra"><img src="../assets/logo-safra.png" alt="Safra"><span class="mt">Aluminium wire</span></a></li>
       <li><a href="#s/utp"><img src="../assets/logo-utp.png" alt="utp by voestalpine"><span class="mt">High-alloy welding consumables</span></a></li>
@@ -1123,7 +1190,7 @@
 
 <script>
 (function(){
-  var SUP = {"utp":{"name":"voestalpine Böhler Welding","tagline":"From joining to repair, welding solutions for the application","intro":"voestalpine Böhler Welding supplies a broad range of welding consumables for joining, for repair and surface protection, and for brazing. Drawing on the expertise of the Böhler Welding, UTP and Fontargen Brazing brands, it proposes solutions suited to the material and the operating environment, supporting manufacturing quality and longer equipment life.","tags":["Böhler Welding joining consumables","UTP consumables for repair and surface protection","Fontargen Brazing brazing materials"],"appl":"Power generation · Shipbuilding · Petrochemicals · Cement and mining · General manufacturing","site":"https://www.voestalpine.com/welding/global-en/","logo":"../assets/logo-utp.png","figs":[{"f":"../assets/sup/bohler-1.jpg","t":"01 · Welding consumable range","s":"https://www.voestalpine.com/welding/global-en/products/consumables/"},{"f":"../assets/sup/bohler-2.jpg","t":"02 · Brazing material range","s":"https://www.voestalpine.com/welding/global-en/products/consumables/"},{"f":"../assets/sup/bohler-3.jpg","t":"03 · Böhler Welding consumables portfolio","s":"https://www.voestalpine.com/welding/global-en/"}]},"polysoude":{"name":"Polysoude","tagline":"Precision welding, with consistent quality","intro":"Polysoude specialises in orbital TIG welding and automated welding systems. From tube, pipe and tubesheet welding to narrow-gap welding of thick sections and cladding, it combines welding power sources, heads and control technology to support joining processes that demand high quality and repeatable accuracy.","tags":["Orbital tube and pipe welding systems","Tube-to-tubesheet welding systems","Automated welding and cladding solutions"],"appl":"Semiconductors and high-purity piping · Power generation and nuclear · Shipbuilding and plant · Heat exchangers","site":"https://www.polysoude.com/","logo":"../assets/logo-polysoude.png","figs":[{"f":"../assets/sup/polysoude-1.jpg","t":"01 · Orbital welding power source","s":"https://www.polysoude.com/orbital-and-automated-welding/orbital-tube-and-pipe-welding/"},{"f":"../assets/sup/polysoude-2.jpg","t":"02 · Enclosed orbital welding head","s":"https://www.polysoude.com/orbital-and-automated-welding/orbital-tube-and-pipe-welding/"},{"f":"../assets/sup/polysoude-3.jpg","t":"03 · Narrow-gap automatic welding","s":"https://www.polysoude.com/orbital-and-automated-welding/automated-welding/"}]},"vac":{"name":"VAC · VACUUMSCHMELZE","tagline":"Precision in magnetic materials for better industrial performance","intro":"VAC is a magnetic materials specialist that develops and produces soft magnetic alloys, permanent magnets, magnetic cores and components. It offers solutions from material design through to machined parts, supporting efficiency and performance in power conversion, electrification and industrial drive systems.","tags":["Soft magnetic alloys and machined parts","Nanocrystalline materials and magnetic cores","Rare earth permanent magnets"],"appl":"Electrification · Power electronics · Industrial motors · Energy","site":"https://www.vacuumschmelze.com/","logo":"../assets/logo-vac.png","figs":[{"f":"../assets/sup/vac-1.jpg","t":"01 · Nickel-iron soft magnetic alloy sheet","s":"https://www.vacuumschmelze.com/products/soft-magnetic-materials-and-stamped-parts"},{"f":"../assets/sup/vac-2.jpg","t":"02 · VITROPERM nanocrystalline magnetic material","s":"https://www.vacuumschmelze.com/products/soft-magnetic-materials-and-stamped-parts"},{"f":"../assets/sup/vac-3.jpg","t":"03 · VACOMAX permanent magnets","s":"https://www.vacuumschmelze.com/products/permanent-magnets"}]},"gbc":{"name":"G.B.C. Industrial Tools","tagline":"Precise cutting and bevelling, the start of a sound weld","intro":"G.B.C. specialises in cutting and bevelling equipment for pipe and plate. It covers work from pipe end machining and cold cutting to weld preparation on plate, with equipment matched to site conditions and workpiece to improve productivity and quality in weld preparation.","tags":["Pipe cutting and bevelling equipment","Plate bevelling machine","Flange machining equipment"],"appl":"Pipe fabrication · Plant · Shipbuilding · Metal structures","site":"https://gbcspa.com/en/","logo":"../assets/logo-gbc.png","figs":[{"f":"../assets/sup/gbc-1.jpg","t":"01 · Pipe bevelling machine","s":"https://gbcspa.com/en/"},{"f":"../assets/sup/gbc-2.jpg","t":"02 · Pipe cutting machine","s":"https://gbcspa.com/en/"},{"f":"../assets/sup/gbc-3.jpg","t":"03 · Plate bevelling machine","s":"https://gbcspa.com/en/"}]},"orbitalum":{"name":"Orbitalum · Cutting & Facing Machines","tagline":"From accurate cutting to precise end facing","intro":"Orbitalum supplies machines for cutting tube and pipe and for facing the ends before welding. The GF, GFX and PS series cut the pipe, and the RPG series squares and finishes the end face, which raises the quality of pipework fabrication and weld preparation.","tags":["GF series","GFX series","PS 4.5 Plus series","RPG facing series"],"appl":"Semiconductors · Pharmaceutical and biotech · Food and beverage · Heat exchangers · Energy plant","site":"https://orbitalum.com/us/category-products/cutting/","logo":"../assets/logo-orbitalum.png","figs":[{"f":"../assets/sup/orbitalum-1.jpg","t":"GF series","m":"GF 4 · GF 6 · GF 8 · GF 12","d":"Machines for the accurate cutting of pipe across a range of diameters. The model is selected according to the outside diameter and wall thickness of the pipe and the working conditions.","s":"https://orbitalum.com/us/product/gf-saw/"},{"f":"../assets/sup/orbitalum-2.jpg","t":"GFX series","m":"GFX 3.0 · GFX 6.6","d":"Tube and pipe cutting machines for precision pipework fabrication. They are used in semiconductor, pharmaceutical, biotech and food and beverage work, where cut quality matters.","s":"https://orbitalum.com/us/product/gfx-saw/"},{"f":"../assets/sup/orbitalum-3.jpg","t":"PS 4.5 Plus series","m":"PS 4.5 Plus · PS 4.5 Plus Battery","d":"Tube cutting machines for work on site. Mains and battery models are available, so the machine can be chosen to suit the location and the power supply.","s":"https://orbitalum.com/us/product/ps-4-5-plus-battery/"},{"f":"../assets/sup/orbitalum-4.jpg","t":"RPG facing series","m":"RPG ONE · 1.5 · 3.0 · 4.5 · 8.6","d":"Machines that square and finish the end of a cut tube. Mechanical cutting without heat input, together with self-centring clamping, prepares the joint face required for orbital welding. Outside diameters from 3.0 mm to 219.1 mm.","s":"https://orbitalum.com/us/product/rpg/"},{"f":"../assets/sup/orbitalum-5.jpg","t":"RPG cutting head detail","m":"","d":"Clamping shells are exchanged to cover a range of diameters, and the machines face stainless steel, aluminium and titanium. Mains and battery models are available according to the location and the power supply.","s":"https://orbitalum.com/us/product/rpg/"}]},"transfluid":{"name":"transfluid","tagline":"Every stage of tube processing, in one automated system","intro":"transfluid supplies tube bending, end-forming and cutting machines and automation systems. Configurations range from single machines to production cells that link transfer between processes with robots, improving productivity and repeatability for complex tube components.","tags":["CNC tube bending machine","Tube end-forming and cutting machines","Automated tube processing cell"],"appl":"Automotive · Aerospace · Heat exchange and HVAC · Hydraulic piping · Industrial equipment","site":"https://www.transfluid.net/","logo":"../assets/logo-transfluid.png","figs":[{"f":"../assets/sup/transfluid-1.jpg","t":"01 · CNC tube bending machine","s":"https://www.transfluid.net/"},{"f":"../assets/sup/transfluid-2.jpg","t":"02 · Tube end-forming machine","s":"https://www.transfluid.net/"},{"f":"../assets/sup/transfluid-3.jpg","t":"03 · Automated tube processing cell","s":"https://www.transfluid.net/"}]},"bauer":{"name":"Bauer Gear Motor","tagline":"Drive technology that moves the process and raises efficiency","intro":"Bauer Gear Motor supplies geared motors that combine motor and gearbox, together with industrial drive solutions. With a wide range of gear configurations and high-efficiency motor technology, it proposes drive systems matched to the operating conditions, from general production equipment to food and beverage processes where hygiene is critical and to water treatment environments.","tags":["Helical, parallel shaft and bevel geared motors","Hygienic and stainless steel drive solutions","Submersible geared motor"],"appl":"Production automation · Conveying equipment · Food and beverage · Water treatment","site":"https://www.bauergears.com/en","logo":"../assets/logo-bauer.png","figs":[{"f":"../assets/sup/bauer-1.jpg","t":"01 · BG series helical geared motor","s":"https://www.bauergears.com/en/products/geared-motors"},{"f":"../assets/sup/bauer-2.jpg","t":"02 · Hygienic drive solutions for food and beverage","s":"https://www.bauergears.com/en"},{"f":"../assets/sup/bauer-3.jpg","t":"03 · Submersible geared motor for water treatment","s":"https://www.bauergears.com/en"}]},"tdrill":{"name":"T-DRILL","tagline":"Branch forming and inside welding","intro":"T-DRILL's collaring technology forms the branch connection from the material of the main pipe itself. Combined with automated welding carried out inside the tube, it covers the processes needed to fabricate pipework and manifolds.","tags":["T-INWELD tube inside welding","T-115 transportable collaring","S-56 MultiFlex automatic collaring","TEC-220 industrial collaring"],"appl":"Process piping · Manifolds · Heat exchangers and HVAC · Shipbuilding","site":"https://t-drill.com/","logo":"../assets/logo-tdrill.png","figs":[{"f":"../assets/sup/tdrill-1.jpg","t":"T-INWELD","m":"Automated tube inside welding machine","d":"A machine that welds from inside the tube. It is used for T-joints, manifolds and other tubular assemblies, and suits pipework where the inner surface and flow matter.","s":"https://t-drill.com/products/t-inweld-welding-machine/"},{"f":"../assets/sup/tdrill-2.jpg","t":"T-115","m":"Transportable collaring machine","d":"Designed for both workshop and site work. Pilot hole drilling, collar forming and end finishing are carried out at one station, with tooling set to the pipe diameter.","s":"https://t-drill.com/products/t-115-transportable-collaring-machine/"},{"f":"../assets/sup/tdrill-3.jpg","t":"S-56 MultiFlex","m":"Automatic collaring machine","d":"Up to three tooling units can be configured. The units are combined to suit the joint type, for manifold production that calls for a range of branches.","s":"https://t-drill.com/products/s-56-multiflex/"},{"f":"../assets/sup/tdrill-4.jpg","t":"TEC-220","m":"Industrial collaring machine","d":"Forms the branch directly on the main pipe and finishes the end. Positioning devices, measuring tables and other options can be considered according to the material and the production conditions.","s":"https://t-drill.com/products/tec-220-collaring-machine/"},{"f":"../assets/sup/tdrill-5.jpg","t":"Collaring example","m":"","d":"Stainless steel manifold branches formed by collaring. It reduces the number of joints compared with using separate tee fittings.","s":"https://t-drill.com/technologies/collaring/"},{"f":"../assets/sup/tdrill-6.jpg","t":"T-INWELD example","m":"","d":"A joint welded from inside the tube.","s":"https://t-drill.com/products/t-inweld-welding-machine/"}]},"efco":{"name":"EFCO Maschinenbau","tagline":"Maintenance technology that restores valve precision","intro":"EFCO supplies grinding and lapping equipment for industrial valves, portable turning machines and valve test rigs. Its range covers what maintenance work requires, from precision machining of valve seats and flanges to leak and pressure testing, supporting the restoration of function and the verification of quality on site and in the repair shop.","tags":["Valve seat grinding and lapping equipment","Portable turning and flange machining equipment","Valve test rigs"],"appl":"Power generation · Oil refining and petrochemicals · Plant · Valve manufacture and maintenance","site":"https://www.efco-dueren.de/en","logo":"../assets/logo-efco.png","figs":[{"f":"../assets/sup/efco-1.jpg","t":"01 · VALVA valve seat grinding machine","s":"https://www.efco-dueren.de/en/grinding-machines/grinding-machine-for-flat-seats-valva"},{"f":"../assets/sup/efco-2.jpg","t":"02 · TDF portable flange machining equipment","s":"https://www.efco-dueren.de/en/turning-machines/portable-lathes/portable-flange-turning-machine-tdf"},{"f":"../assets/sup/efco-3.jpg","t":"03 · PS-H10 horizontal valve test rig","s":"https://www.efco-dueren.de/en/valve-test-benches/horizontal-test-benches/valve-test-bench-ps-h10"}]},"bedra":{"name":"bedra","tagline":"Precision wire technology for better machining and joining quality","intro":"bedra supplies products for electrical discharge machining, welding and brazing, based on precision wire and alloy technology. Its range runs from EDM wire to copper-based and aluminium welding wire, matched to the process and the material, supporting precision machining and reliable metal joining.","tags":["EDM wire","Copper-based welding and brazing wire","Aluminium welding wire"],"appl":"Tooling and precision machining · Automotive · Metal joining · Industrial manufacturing","site":"https://www.bedra.com/europe/","logo":"../assets/logo-bedra.png","figs":[{"f":"../assets/sup/bedra-1.jpg","t":"01 · EDM wire","s":"https://www.bedra.com/europe/"},{"f":"../assets/sup/bedra-2.jpg","t":"02 · Copper-based welding and brazing wire","s":"https://www.bedra.com/europe/"},{"f":"../assets/sup/bedra-3.jpg","t":"03 · Aluminium welding wire","s":"https://www.bedra.com/europe/"}]},"safra":{"name":"SAFRA","tagline":"Welding consumables for joining aluminium and copper","intro":"SAFRA produces welding consumables based on aluminium and copper alloys. Its MIG wires and TIG rods cover a wide range of joining conditions, providing solutions for manufacturing sectors where material properties and weld quality matter, including shipbuilding, automotive, rail and cryogenic equipment.","tags":["Aluminium alloy MIG wire","Aluminium and copper alloy TIG rods","Copper alloy welding and brazing wire"],"appl":"Shipbuilding · Automotive · Rail vehicles · Cryogenic equipment","site":"https://www.safraspa.it/en/","logo":"../assets/logo-safra.png","figs":[{"f":"../assets/sup/safra-1.jpg","t":"01 · Aluminium welding consumables","s":"https://www.safraspa.it/en/"},{"f":"../assets/sup/safra-2.jpg","t":"02 · Copper-based welding and brazing materials","s":"https://www.safraspa.it/en/"},{"f":"../assets/sup/safra-3.jpg","t":"03 · Welding application image","s":"https://www.safraspa.it/en/"}]},"lsn":{"name":"LSN Diffusion","tagline":"From the surface to the solid part: extending what metal powder can do","intro":"LSN Diffusion is a metal powder specialist producing nickel, cobalt and iron based alloy powders. Its powders cover processes from surface hardening and high-temperature brazing to additive manufacturing and hot isostatic pressing, with alloy compositions and powder characteristics matched to the application to support component durability and manufacturing quality.","tags":["Alloy powder for surface hardening","Powder for high-temperature brazing","Powder for additive manufacturing and HIP"],"appl":"Surface coating · Wear and corrosion resistant repair · High-temperature joining · Metal additive manufacturing","site":"https://lsndiffusion.com/","logo":"../assets/logo-lsn.png","figs":[{"f":"../assets/sup/lsn-1.jpg","t":"01 · Metal powders and applications","s":"https://lsndiffusion.com/"},{"f":"../assets/sup/lsn-2.jpg","t":"02 · High-temperature brazing applications","s":"https://lsndiffusion.com/products/"},{"f":"../assets/sup/lsn-3.jpg","t":"03 · Additive manufacturing applications","s":"https://lsndiffusion.com/products/"}]}};
+  var SUP = {"utp":{"name":"voestalpine Böhler Welding","tagline":"From joining to repair, welding solutions for the application","intro":"voestalpine Böhler Welding supplies a broad range of welding consumables for joining, for repair and surface protection, and for brazing. Drawing on the expertise of the Böhler Welding, UTP and Fontargen Brazing brands, it proposes solutions suited to the material and the operating environment, supporting manufacturing quality and longer equipment life.","tags":["Böhler Welding joining consumables","UTP consumables for repair and surface protection","Fontargen Brazing brazing materials"],"appl":"Power generation · Shipbuilding · Petrochemicals · Cement and mining · General manufacturing","site":"https://www.voestalpine.com/welding/global-en/","logo":"../assets/logo-utp.png","figs":[{"f":"../assets/sup/bohler-1.jpg","t":"01 · Welding consumable range","s":"https://www.voestalpine.com/welding/global-en/products/consumables/"},{"f":"../assets/sup/bohler-2.jpg","t":"02 · Brazing material range","s":"https://www.voestalpine.com/welding/global-en/products/consumables/"},{"f":"../assets/sup/bohler-3.jpg","t":"03 · Böhler Welding consumables portfolio","s":"https://www.voestalpine.com/welding/global-en/"}]},"polysoude":{"name":"Polysoude","tagline":"Precision welding, with consistent quality","intro":"Polysoude specialises in orbital TIG welding and automated welding systems. From tube, pipe and tubesheet welding to narrow-gap welding of thick sections and cladding, it combines welding power sources, heads and control technology to support joining processes that demand high quality and repeatable accuracy.","tags":["Orbital tube and pipe welding systems","Tube-to-tubesheet welding systems","Automated welding and cladding solutions"],"appl":"Semiconductors and high-purity piping · Power generation and nuclear · Shipbuilding and plant · Heat exchangers","site":"https://www.polysoude.com/","logo":"../assets/logo-polysoude.png","figs":[{"f":"../assets/sup/polysoude-1.jpg","t":"01 · Orbital welding power source","s":"https://www.polysoude.com/orbital-and-automated-welding/orbital-tube-and-pipe-welding/"},{"f":"../assets/sup/polysoude-2.jpg","t":"02 · Enclosed orbital welding head","s":"https://www.polysoude.com/orbital-and-automated-welding/orbital-tube-and-pipe-welding/"},{"f":"../assets/sup/polysoude-3.jpg","t":"03 · Narrow-gap automatic welding","s":"https://www.polysoude.com/orbital-and-automated-welding/automated-welding/"}]},"vac":{"name":"VAC · VACUUMSCHMELZE","tagline":"Precision in magnetic materials for better industrial performance","intro":"VAC is a magnetic materials specialist that develops and produces soft magnetic alloys, permanent magnets, magnetic cores and components. It offers solutions from material design through to machined parts, supporting efficiency and performance in power conversion, electrification and industrial drive systems.","tags":["Soft magnetic alloys and machined parts","Nanocrystalline materials and magnetic cores","Rare earth permanent magnets"],"appl":"Electrification · Power electronics · Industrial motors · Energy","site":"https://www.vacuumschmelze.com/","logo":"../assets/logo-vac.png","figs":[{"f":"../assets/sup/vac-1.jpg","t":"01 · Nickel-iron soft magnetic alloy sheet","s":"https://www.vacuumschmelze.com/products/soft-magnetic-materials-and-stamped-parts"},{"f":"../assets/sup/vac-2.jpg","t":"02 · VITROPERM nanocrystalline magnetic material","s":"https://www.vacuumschmelze.com/products/soft-magnetic-materials-and-stamped-parts"},{"f":"../assets/sup/vac-3.jpg","t":"03 · VACOMAX permanent magnets","s":"https://www.vacuumschmelze.com/products/permanent-magnets"}]},"gbc":{"name":"G.B.C. Industrial Tools","tagline":"Precise cutting and bevelling, the start of a sound weld","intro":"G.B.C. specialises in cutting and bevelling equipment for pipe and plate. It covers work from pipe end machining and cold cutting to weld preparation on plate, with equipment matched to site conditions and workpiece to improve productivity and quality in weld preparation.","tags":["Pipe cutting and bevelling equipment","Plate bevelling machine","Flange machining equipment"],"appl":"Pipe fabrication · Plant · Shipbuilding · Metal structures","site":"https://gbcspa.com/en/","logo":"../assets/logo-gbc.png","figs":[{"f":"../assets/sup/gbc-1.jpg","t":"01 · Pipe bevelling machine","s":"https://gbcspa.com/en/"},{"f":"../assets/sup/gbc-2.jpg","t":"02 · Pipe cutting machine","s":"https://gbcspa.com/en/"},{"f":"../assets/sup/gbc-3.jpg","t":"03 · Plate bevelling machine","s":"https://gbcspa.com/en/"}]},"orbitalum":{"name":"Orbitalum · Cutting & Facing Machines","tagline":"From accurate cutting to precise end facing","intro":"Orbitalum supplies machines for cutting tube and pipe and for facing the ends before welding. The GF, GFX and PS series cut the pipe, and the RPG series squares and finishes the end face, which raises the quality of pipework fabrication and weld preparation.","tags":["GF series","GFX series","PS 4.5 Plus series","RPG facing series"],"appl":"Semiconductors · Pharmaceutical and biotech · Food and beverage · Heat exchangers · Energy plant","site":"https://orbitalum.com/us/category-products/cutting/","logo":"../assets/logo-orbitalum.png","figs":[{"f":"../assets/sup/orbitalum-1.jpg","t":"GF series","m":"GF 4 · GF 6 · GF 8 · GF 12","d":"Machines for the accurate cutting of pipe across a range of diameters. The model is selected according to the outside diameter and wall thickness of the pipe and the working conditions.","s":"https://orbitalum.com/us/product/gf-saw/"},{"f":"../assets/sup/orbitalum-2.jpg","t":"GFX series","m":"GFX 3.0 · GFX 6.6","d":"Tube and pipe cutting machines for precision pipework fabrication. They are used in semiconductor, pharmaceutical, biotech and food and beverage work, where cut quality matters.","s":"https://orbitalum.com/us/product/gfx-saw/"},{"f":"../assets/sup/orbitalum-3.jpg","t":"PS 4.5 Plus series","m":"PS 4.5 Plus · PS 4.5 Plus Battery","d":"Tube cutting machines for work on site. Mains and battery models are available, so the machine can be chosen to suit the location and the power supply.","s":"https://orbitalum.com/us/product/ps-4-5-plus-battery/"},{"f":"../assets/sup/orbitalum-4.jpg","t":"RPG facing series","m":"RPG ONE · 1.5 · 3.0 · 4.5 · 8.6","d":"Machines that square and finish the end of a cut tube. Mechanical cutting without heat input, together with self-centring clamping, prepares the joint face required for orbital welding. Outside diameters from 3.0 mm to 219.1 mm.","s":"https://orbitalum.com/us/product/rpg/"},{"f":"../assets/sup/orbitalum-5.jpg","t":"RPG cutting head detail","m":"","d":"Clamping shells are exchanged to cover a range of diameters, and the machines face stainless steel, aluminium and titanium. Mains and battery models are available according to the location and the power supply.","s":"https://orbitalum.com/us/product/rpg/"}]},"transfluid":{"name":"transfluid","tagline":"Every stage of tube processing, in one automated system","intro":"transfluid supplies tube bending, end-forming and cutting machines and automation systems. Configurations range from single machines to production cells that link transfer between processes with robots, improving productivity and repeatability for complex tube components.","tags":["CNC tube bending machine","Tube end-forming and cutting machines","Automated tube processing cell"],"appl":"Automotive · Aerospace · Heat exchange and HVAC · Hydraulic piping · Industrial equipment","site":"https://www.transfluid.net/","logo":"../assets/logo-transfluid.png","figs":[{"f":"../assets/sup/transfluid-1.jpg","t":"01 · CNC tube bending machine","s":"https://www.transfluid.net/"},{"f":"../assets/sup/transfluid-2.jpg","t":"02 · Tube end-forming machine","s":"https://www.transfluid.net/"},{"f":"../assets/sup/transfluid-3.jpg","t":"03 · Automated tube processing cell","s":"https://www.transfluid.net/"}]},"bauer":{"name":"Bauer Gear Motor","tagline":"Drive technology that moves the process and raises efficiency","intro":"Bauer Gear Motor supplies geared motors that combine motor and gearbox, together with industrial drive solutions. With a wide range of gear configurations and high-efficiency motor technology, it proposes drive systems matched to the operating conditions, from general production equipment to food and beverage processes where hygiene is critical and to water treatment environments.","tags":["Helical, parallel shaft and bevel geared motors","Hygienic and stainless steel drive solutions","Submersible geared motor"],"appl":"Production automation · Conveying equipment · Food and beverage · Water treatment","site":"https://www.bauergears.com/en","logo":"../assets/logo-bauer.png","figs":[{"f":"../assets/sup/bauer-1.jpg","t":"01 · BG series helical geared motor","s":"https://www.bauergears.com/en/products/geared-motors"},{"f":"../assets/sup/bauer-2.jpg","t":"02 · Hygienic drive solutions for food and beverage","s":"https://www.bauergears.com/en"},{"f":"../assets/sup/bauer-3.jpg","t":"03 · Submersible geared motor for water treatment","s":"https://www.bauergears.com/en"}]},"tdrill":{"name":"T-DRILL","tagline":"Branch forming and inside welding","intro":"T-DRILL's collaring technology forms the branch connection from the material of the main pipe itself. Combined with automated welding carried out inside the tube, it covers the processes needed to fabricate pipework and manifolds.","tags":["T-INWELD tube inside welding","T-115 transportable collaring","S-56 MultiFlex automatic collaring","TEC-220 industrial collaring"],"appl":"Process piping · Manifolds · Heat exchangers and HVAC · Shipbuilding","site":"https://t-drill.com/","logo":"../assets/logo-tdrill.png","figs":[{"f":"../assets/sup/tdrill-1.jpg","t":"T-INWELD","m":"Automated tube inside welding machine","d":"A machine that welds from inside the tube. It is used for T-joints, manifolds and other tubular assemblies, and suits pipework where the inner surface and flow matter.","s":"https://t-drill.com/products/t-inweld-welding-machine/"},{"f":"../assets/sup/tdrill-2.jpg","t":"T-115","m":"Transportable collaring machine","d":"Designed for both workshop and site work. Pilot hole drilling, collar forming and end finishing are carried out at one station, with tooling set to the pipe diameter.","s":"https://t-drill.com/products/t-115-transportable-collaring-machine/"},{"f":"../assets/sup/tdrill-3.jpg","t":"S-56 MultiFlex","m":"Automatic collaring machine","d":"Up to three tooling units can be configured. The units are combined to suit the joint type, for manifold production that calls for a range of branches.","s":"https://t-drill.com/products/s-56-multiflex/"},{"f":"../assets/sup/tdrill-4.jpg","t":"TEC-220","m":"Industrial collaring machine","d":"Forms the branch directly on the main pipe and finishes the end. Positioning devices, measuring tables and other options can be considered according to the material and the production conditions.","s":"https://t-drill.com/products/tec-220-collaring-machine/"},{"f":"../assets/sup/tdrill-5.jpg","t":"Collaring example","m":"","d":"Stainless steel manifold branches formed by collaring. It reduces the number of joints compared with using separate tee fittings.","s":"https://t-drill.com/technologies/collaring/"},{"f":"../assets/sup/tdrill-6.jpg","t":"T-INWELD example","m":"","d":"A joint welded from inside the tube.","s":"https://t-drill.com/products/t-inweld-welding-machine/"}]},"efco":{"name":"EFCO Maschinenbau","tagline":"Maintenance technology that restores valve precision","intro":"EFCO supplies grinding and lapping equipment for industrial valves, portable turning machines and valve test rigs. Its range covers what maintenance work requires, from precision machining of valve seats and flanges to leak and pressure testing, supporting the restoration of function and the verification of quality on site and in the repair shop.","tags":["Valve seat grinding and lapping equipment","Portable turning and flange machining equipment","Valve test rigs"],"appl":"Power generation · Oil refining and petrochemicals · Plant · Valve manufacture and maintenance","site":"https://www.efco-dueren.de/en","logo":"../assets/logo-efco.png","figs":[{"f":"../assets/sup/efco-1.jpg","t":"01 · VALVA valve seat grinding machine","s":"https://www.efco-dueren.de/en/grinding-machines/grinding-machine-for-flat-seats-valva"},{"f":"../assets/sup/efco-2.jpg","t":"02 · TDF portable flange machining equipment","s":"https://www.efco-dueren.de/en/turning-machines/portable-lathes/portable-flange-turning-machine-tdf"},{"f":"../assets/sup/efco-3.jpg","t":"03 · PS-H10 horizontal valve test rig","s":"https://www.efco-dueren.de/en/valve-test-benches/horizontal-test-benches/valve-test-bench-ps-h10"}]},"bedra":{"name":"bedra","tagline":"Copper-alloy wire for sound, repeatable joints","intro":"bedra has produced precision wire from copper and copper alloys for more than 130 years. The bercoweld® range is used for the brazing of steel and the welding of copper and copper alloys, and covers MIG, MAG, TIG, laser and plasma processes. Its own foundry allows bedra to control alloy composition directly, and it holds tolerances tighter than the international standards for a consistent brazing result.","tags":["Silicon bronze wire (CuSi)","Tin bronze wire (CuSn)","Aluminium bronze wire (CuAl)","For laser and MIG brazing"],"appl":"Automotive bodies · Shipbuilding and offshore · Heat exchangers and valves · Wear-resistant repair","site":"https://www.bedra.com/europe/","logo":"../assets/logo-bedra.png","figs":[{"f":"../assets/sup/bedra-1.jpg","t":"bercoweld® copper-alloy wire","m":"CuSi · CuSn · CuAl · CuAg · Cu","d":"For brazing steel and welding copper and copper alloys. The alloy is selected to suit the base material and the process, from a range of more than twenty compositions."},{"f":"../assets/sup/bedra-2.jpg","t":"Make-up and dimensions","m":"Diameter 0.80 – 6.00 mm","d":"Supplied on spools, wire baskets, drums, coils and as rods. Drums hold 175–200 kg and spools 12–15 kg."},{"f":"../assets/sup/bedra-3.jpg","t":"Laser brazing of car bodies","m":"bercoweld® S3 · A8","d":"The two principal wires for joining zinc-coated car body sheet. bedra has produced them for MIG and laser applications for over twenty years, supplying European and Asian car makers and their subcontractors."}]},"safra":{"name":"SAFRA","tagline":"Welding consumables for joining aluminium and copper","intro":"SAFRA produces welding consumables based on aluminium and copper alloys. Its MIG wires and TIG rods cover a wide range of joining conditions, providing solutions for manufacturing sectors where material properties and weld quality matter, including shipbuilding, automotive, rail and cryogenic equipment.","tags":["Aluminium alloy MIG wire","Aluminium and copper alloy TIG rods","Copper alloy welding and brazing wire"],"appl":"Shipbuilding · Automotive · Rail vehicles · Cryogenic equipment","site":"https://www.safraspa.it/en/","logo":"../assets/logo-safra.png","figs":[{"f":"../assets/sup/safra-1.jpg","t":"01 · Aluminium welding consumables","s":"https://www.safraspa.it/en/"},{"f":"../assets/sup/safra-2.jpg","t":"02 · Copper-based welding and brazing materials","s":"https://www.safraspa.it/en/"},{"f":"../assets/sup/safra-3.jpg","t":"03 · Welding application image","s":"https://www.safraspa.it/en/"}]},"lsn":{"name":"LSN Diffusion","tagline":"From the surface to the solid part: extending what metal powder can do","intro":"LSN Diffusion is a metal powder specialist producing nickel, cobalt and iron based alloy powders. Its powders cover processes from surface hardening and high-temperature brazing to additive manufacturing and hot isostatic pressing, with alloy compositions and powder characteristics matched to the application to support component durability and manufacturing quality.","tags":["Alloy powder for surface hardening","Powder for high-temperature brazing","Powder for additive manufacturing and HIP"],"appl":"Surface coating · Wear and corrosion resistant repair · High-temperature joining · Metal additive manufacturing","site":"https://lsndiffusion.com/","logo":"../assets/logo-lsn.png","figs":[{"f":"../assets/sup/lsn-1.jpg","t":"01 · Metal powders and applications","s":"https://lsndiffusion.com/"},{"f":"../assets/sup/lsn-2.jpg","t":"02 · High-temperature brazing applications","s":"https://lsndiffusion.com/products/"},{"f":"../assets/sup/lsn-3.jpg","t":"03 · Additive manufacturing applications","s":"https://lsndiffusion.com/products/"}]}};
   var NOTICE = (function(){
     var cache = null;
     function esc2(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -1501,7 +1568,7 @@
     efco:'Valve seat grinding and lapping machines and industrial valve test equipment',
     utp:'Welding consumables for joining, repair and hardfacing',
     vac:'High-performance magnetic materials and nickel-based brazing foils',
-    bedra:'Precision EDM wire and filler wires for welding and brazing',
+    bedra:'Copper-alloy welding and brazing wire',
     safra:'Aluminum-alloy and copper-alloy welding wires',
     lsn:'Alloy powders for surface coating, brazing and metal additive manufacturing'
   };
@@ -1793,6 +1860,158 @@ var MAP = (function(){
     done.hidden = false;
     try{ done.scrollIntoView({block:'center'}); }catch(e){}
   });
+})();
+</script>
+
+<!-- 휴무 공지 팝업 — 내용은 아래 스크립트의 "휴무 공지" 목록에서 고치십시오. -->
+<div class="noticeWrap" id="noticeWrap" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" hidden>
+  <div class="noticeBox" tabindex="-1">
+    <button class="noticeX" type="button" id="noticeX" aria-label="Close">&times;</button>
+    <img class="noticeImg" id="noticeImg" src="" alt="" hidden>
+    <div class="noticeText" id="noticeTextBox" hidden>
+      <p class="eb">NOTICE</p>
+      <h2 id="noticeTitle"></h2>
+      <p class="body" id="noticeBody"></p>
+    </div>
+    <p class="noticePeriod" id="noticePeriod"></p>
+    <div class="noticeFoot">
+      <label><input type="checkbox" id="noticeSkip"> Do not show again today</label>
+      <button class="close" type="button" id="noticeClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   휴무 공지 — 여기만 고치시면 됩니다.
+
+   show   : 팝업을 띄우기 시작할 날          (예: '2027-01-25')
+   hide   : 팝업을 내릴 날. 이 날이 지나면 사라집니다.
+   image  : 공지 이미지 경로. 비워 두면('') 아래 글자만 나옵니다.
+   alt    : 이미지를 못 볼 때 대신 읽히는 설명
+   period : 이미지 아래에 한 줄로 표시되는 기간
+   title  : 제목   (이미지를 비워 두었을 때만 쓰입니다)
+   body   : 본문   (이미지를 비워 두었을 때만 쓰입니다. 줄바꿈은 <br>)
+
+   · 여러 건을 미리 넣어두시면 때가 되어 저절로 뜨고 내려갑니다.
+   · 기간이 겹치면 목록에서 위에 있는 것이 뜹니다.
+   · 모두 지우고 빈 목록 [] 으로 두시면 팝업이 뜨지 않습니다.
+   · 새 이미지는 assets/notice 폴더에 넣고 경로를 바꾸십시오.
+   ═══════════════════════════════════════════════════════════════ */
+var HOLIDAY_NOTICES = [
+  {
+    show:   '2027-01-25',
+    hide:   '2027-02-09',
+    image:  '../assets/notice/2026-seollal.jpg',
+    alt:    'Lunar New Year holiday closure notice',
+    period: 'Closed 6 - 9 February 2027 (Sat - Tue)',
+    title:  'Lunar New Year Holiday',
+    body:   'Our offices are closed for the Lunar New Year holiday.<br>'
+          + 'For urgent matters, please use the <b>Request Information</b> form. '
+          + 'We will respond after the holiday.'
+  }
+];
+</script>
+
+<script>
+/* 휴무 공지 팝업 동작 — 내용은 위 HOLIDAY_NOTICES 에서 고치십시오. */
+(function(){
+  var wrap = document.getElementById('noticeWrap');
+  if(!wrap || !window.HOLIDAY_NOTICES || !HOLIDAY_NOTICES.length) return;
+
+  /* 오늘 날짜를 YYYY-MM-DD 로 만듭니다. (보는 사람의 컴퓨터 시간 기준) */
+  var d = new Date();
+  var today = d.getFullYear() + '-'
+            + ('0' + (d.getMonth() + 1)).slice(-2) + '-'
+            + ('0' + d.getDate()).slice(-2);
+
+  var item = null;
+  for(var i = 0; i < HOLIDAY_NOTICES.length; i++){
+    var n = HOLIDAY_NOTICES[i];
+    if(n && n.show <= today && today <= n.hide){ item = n; break; }
+  }
+  if(!item) return;
+
+  /* "오늘 하루 보지 않기"를 누른 날은 건너뜁니다. */
+  var KEY = 'chemikoNotice';
+  try{
+    if(window.localStorage && localStorage.getItem(KEY) === today + '|' + item.show) return;
+  }catch(e){}
+
+  var img  = document.getElementById('noticeImg');
+  var text = document.getElementById('noticeTextBox');
+  var per  = document.getElementById('noticePeriod');
+
+  function showText(){
+    img.hidden = true;
+    text.hidden = false;
+    document.getElementById('noticeTitle').innerHTML = item.title || '';
+    document.getElementById('noticeBody').innerHTML = item.body || '';
+  }
+
+  if(item.image){
+    img.alt = item.alt || item.title || '';
+    /* 이미지를 못 불러오면 글자 공지로 바뀝니다. */
+    img.addEventListener('error', showText);
+    img.src = item.image;
+    img.hidden = false;
+  } else {
+    showText();
+  }
+
+  if(item.period){ per.innerHTML = item.period; } else { per.style.display = 'none'; }
+
+  var skip = document.getElementById('noticeSkip');
+  var last = null;
+
+  function close(){
+    if(skip && skip.checked){
+      try{
+        if(window.localStorage) localStorage.setItem(KEY, today + '|' + item.show);
+      }catch(e){}
+    }
+    wrap.classList.remove('on');
+    wrap.hidden = true;
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', onKey);
+    if(last && last.focus){ try{ last.focus(); }catch(e){} }
+  }
+
+  function onKey(e){
+    if(e.key === 'Escape' || e.keyCode === 27){ close(); return; }
+    if(e.key !== 'Tab') return;
+    /* 팝업이 열려 있는 동안 키보드 초점이 밖으로 나가지 않게 합니다. */
+    var f = wrap.querySelectorAll('button, input');
+    if(!f.length) return;
+    var first = f[0], lastEl = f[f.length - 1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); lastEl.focus(); }
+    else if(!e.shiftKey && document.activeElement === lastEl){ e.preventDefault(); first.focus(); }
+  }
+
+  function open(){
+    last = document.activeElement;
+    wrap.hidden = false;
+    wrap.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+    var box = wrap.querySelector('.noticeBox');
+    if(box){ try{ box.focus(); }catch(e){} }
+  }
+
+  document.getElementById('noticeClose').addEventListener('click', close);
+  document.getElementById('noticeX').addEventListener('click', close);
+  wrap.addEventListener('click', function(e){ if(e.target === wrap) close(); });
+
+  /* 이미지가 다 내려온 뒤에 띄웁니다. 늦어도 2.5초 안에는 뜹니다. */
+  var opened = false;
+  function go(){ if(!opened){ opened = true; open(); } }
+  if(item.image && !img.complete){
+    img.addEventListener('load', go);
+    img.addEventListener('error', go);
+    setTimeout(go, 2500);
+  } else {
+    setTimeout(go, 600);
+  }
 })();
 </script>
 </body>
